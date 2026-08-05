@@ -1,0 +1,10 @@
+{
+  "name": "cloudwatch-testing",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "dependencies": {
+    "@aws-sdk/client-cloudwatch-logs": "^3.1090.0",
+    "dotenv": "^17.4.2"
+  }
+}
