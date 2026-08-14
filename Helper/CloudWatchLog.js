@@ -60,3 +60,7 @@ export async function uploadLog(message, logStreamName, customerId) {
 
   console.log(`Log uploaded to CloudWatch [${logStreamName}]:`, body);
 }
+
+export async function captureException(error, logStreamName, customerId) {
+  await uploadLog(`Exception: ${error.message}`, logStreamName, customerId);
+}

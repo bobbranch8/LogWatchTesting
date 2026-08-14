@@ -25,3 +25,18 @@ export async function uploadLog(message, logStreamName, customerId) {
 
   console.log(`Log uploaded to Sentry [${logStreamName}] (eventId: ${eventId}):`, body);
 }
+
+export async function captureException(error, logStreamName, customerId) {
+  ensureInitialized();
+
+  let eventId;
+  Sentry.withScope((scope) => {
+    scope.setTag("logStreamName", logStreamName);
+    scope.setUser({ id: customerId });
+    eventId = Sentry.captureException(error);
+  });
+
+  await Sentry.flush(2000);
+
+  console.log(`Exception captured to Sentry [${logStreamName}] (eventId: ${eventId}):`, error.message);
+}

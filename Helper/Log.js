@@ -1,6 +1,12 @@
 import "dotenv/config";
-import { uploadLog as uploadLogCloudWatch } from "./CloudWatchLog.js";
-import { uploadLog as uploadLogSentry } from "./SentryLog.js";
+import {
+  uploadLog as uploadLogCloudWatch,
+  captureException as captureExceptionCloudWatch,
+} from "./CloudWatchLog.js";
+import {
+  uploadLog as uploadLogSentry,
+  captureException as captureExceptionSentry,
+} from "./SentryLog.js";
 
 const LOG_PROVIDER = (process.env.LOG_PROVIDER || "cloudwatch").toLowerCase();
 
@@ -16,5 +22,16 @@ export async function uploadLog(message, logStreamName, customerId) {
     case "cloudwatch":
     default:
       return uploadLogCloudWatch(message, logStreamName, customerId);
+  }
+}
+
+export async function captureException(error, logStreamName, customerId) {
+  switch (LOG_PROVIDER) {
+    case "sentry":
+      return captureExceptionSentry(error, logStreamName, customerId);
+    case "cloudwatch":
+      return captureExceptionCloudWatch(error, logStreamName, customerId);
+    default:
+      return;
   }
 }
